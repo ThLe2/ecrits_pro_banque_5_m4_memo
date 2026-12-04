@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distinguer les paronymes</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{min-width:120px}@media(max-width:640px){td:first-child{min-width:0}.carte table{display:block;overflow-x:auto;max-width:100%}}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 5 · banque et assurance <span>/</span> Module 4</div><h1>Distinguer les paronymes</h1><p class="sous">Fiche mémo — Des mots qui se ressemblent, des sens qui n'ont rien à voir</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="ecrits_pro_banque_5_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Homonymes et paronymes</h2>
+<div class="carte">
+<p>Les <b>homonymes</b> se prononcent de la même façon (ces / ses, voie / voit) : vous les avez travaillés dans les premières journées. Les <b>paronymes</b> se ressemblent par la forme ou le son, sans être identiques, et ont des sens différents. Employer l'un pour l'autre change le sens de la phrase, et le lecteur attentif le remarque aussitôt.</p>
+<table><thead><tr><th>Paronymes</th><th>Le sens de chacun</th><th>Exemple juste</th></tr></thead><tbody><tr><td>conjoncture / conjecture</td><td>les circonstances actuelles / une supposition, une hypothèse</td><td>La <b>conjoncture</b> économique nous oblige à revoir nos tarifs. Il se perd en <b>conjectures</b>.</td></tr><tr><td>effraction / infraction</td><td>le fait de forcer une fermeture / la violation d'une règle</td><td>Le voleur est entré par <b>effraction</b>. Il a commis une <b>infraction</b> au code de la route.</td></tr><tr><td>affluence / influence</td><td>l'afflux de nombreuses personnes / l'action exercée sur quelqu'un</td><td>Évitez le métro aux heures d'<b>affluence</b>. Il exerce une <b>influence</b> sur l'équipe.</td></tr><tr><td>prodigue / prodige</td><td>qui dépense sans compter / un enfant très doué, un miracle</td><td>Un fils <b>prodigue</b>. Un <b>prodige</b> du piano.</td></tr></tbody></table>
+<div class="enc ci"><span class="t">LA MÉTHODE</span>Un mot vous semble savant ou vous hésitez entre deux formes proches ? Vérifiez son sens dans le dictionnaire avant de l'employer. Dans le doute, choisissez un mot plus simple dont vous êtes sûr.</div>
+</div>
+<h2><span class="num">2 ·</span>Les paronymes les plus fréquents dans les écrits professionnels</h2>
+<div class="carte">
+<p>Ces paires reviennent souvent dans les courriers et les comptes rendus. Le second sens est rarement celui que l'on croit.</p>
+<table><thead><tr><th>Paronymes</th><th>Le sens de chacun</th></tr></thead><tbody><tr><td>acceptation / acception</td><td>le fait d'accepter / le sens d'un mot</td></tr><tr><td>adhésion / adhérence</td><td>le fait d'adhérer à une idée, une association / le fait de coller à une surface</td></tr><tr><td>allocation / allocution</td><td>une somme versée / un discours bref</td></tr><tr><td>compréhensible / compréhensif</td><td>que l'on peut comprendre / qui comprend les autres, indulgent</td></tr><tr><td>éruption / irruption</td><td>le jaillissement (d'un volcan) / l'entrée brusque dans un lieu</td></tr><tr><td>intégrité / intégralité</td><td>la parfaite honnêteté / la totalité</td></tr><tr><td>juridique / judiciaire</td><td>qui relève du droit / qui relève de la justice, des tribunaux</td></tr><tr><td>notable / notoire</td><td>que l'on peut noter, important / connu de tous</td></tr><tr><td>partial / partiel</td><td>qui prend parti, qui n'est pas neutre / qui ne concerne qu'une partie</td></tr><tr><td>prescrire / proscrire</td><td>recommander, ordonner / interdire</td></tr><tr><td>prolongation / prolongement</td><td>un allongement dans le temps / un allongement dans l'espace</td></tr></tbody></table>
+<div class="enc al"><span class="t">UN INDICE : LES SUFFIXES -ABLE ET -IBLE</span>Ils signifient « que l'on peut » : <b>compréhensible</b> = que l'on peut comprendre, <b>notable</b> = que l'on peut noter. <b>Compréhensif</b>, en revanche, qualifie une personne qui comprend.</div>
+</div>
+<h2><span class="num">3 ·</span>D'autres paires à connaître</h2>
+<div class="carte">
+<p>Ces paronymes sont moins fréquents, mais les confondre produit un contresens.</p>
+<table><thead><tr><th>Paronymes</th><th>Le sens de chacun</th></tr></thead><tbody><tr><td>décade / décennie</td><td>une période de dix jours / une période de dix ans</td></tr><tr><td>démystifier / démythifier</td><td>ôter son caractère mystérieux, détromper quelqu'un / ôter à quelque chose ou à quelqu'un son caractère de mythe</td></tr><tr><td>émerger / immerger</td><td>sortir d'un milieu, apparaître / plonger dans un liquide</td></tr><tr><td>infecter / infester</td><td>contaminer par des germes / envahir (parasites, nuisibles)</td></tr><tr><td>inclinaison / inclination</td><td>la pente, l'état de ce qui est incliné / le penchant, le goût pour quelque chose</td></tr><tr><td>gradation / graduation</td><td>une augmentation progressive d'intensité / la division en degrés d'un instrument</td></tr><tr><td>personnaliser / personnifier</td><td>adapter à une personne / attribuer des traits humains à une chose</td></tr><tr><td>prodiguer / promulguer</td><td>donner généreusement (des conseils) / publier officiellement (une loi)</td></tr></tbody></table>
+
+</div>
+<h2><span class="num">4 ·</span>À retenir</h2>
+<div class="carte"><ol class="q"><li>Un paronyme ressemble à un autre mot, mais n'a pas le même sens : la confusion produit un contresens.</li><li>Vérifiez le sens d'un mot savant avant de l'employer ; dans le doute, choisissez un mot simple.</li><li>Les suffixes -able et -ible signifient « que l'on peut » : compréhensible, notable.</li><li>Prolongation dans le temps, prolongement dans l'espace ; partial = pas neutre, partiel = incomplet.</li></ol></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
